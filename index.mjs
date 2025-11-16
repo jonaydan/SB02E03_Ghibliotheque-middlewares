@@ -38,15 +38,38 @@ app.set("views", path.join(__dirname, 'views'));
 
 // fichiers statiques (images, CSS, JS (front), etc...).
 app.use(express.static(path.join(__dirname, 'public')));
-  app.use((req, res, next) => {
-      //Recupere les informations
-      const date = new Date().toISOString();
-      const ip = req.ip; //L'IP de l'utilisateur
-      const pathname = req.path; //Le chemin visité
-      //Affiche dans la console
-      console.log(`[${date} ${ip}] ${pathname}`);
-      next(); //Passe au middleware suivant
+
+// 1️⃣ Middleware de journalisation
+app.use((req, res, next) => {
+  //Recupere les informations
+  const date = new Date().toISOString();
+  const ip = req.ip; //L'IP de l'utilisateur
+  const pathname = req.path; //Le chemin visité
+  //Affiche dans la console
+  console.log(`[${date} ${ip}] ${pathname}`);
+  next(); //Passe au middleware suivant
+});
+
+// 2️⃣ Middleware de mesure du temps de réponse
+app.use((req, res, next) => {
+  const start = Date.now();
+
+  // Intercepter la fin de la réponse
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    console.log(`⏱️ ${req.method} ${req.path} - ${duration}ms`);
   });
+
+  next();
+});
+
+// 3️⃣ Middleware de sécurité (headers)
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  next();
+});
+
 // 🔧 FONCTION HELPER : Convertir les minutes en format "Xh00"
 // Exemple : 125 minutes → "2h05"
 function formatDuration(minutes) {
@@ -79,11 +102,11 @@ app.get('/movies/:id', (req, res) => {
     });
   }
 });
+// 4️⃣ Middleware de gestion des 404 (TOUJOURS EN DERNIER)
 app.use((req, res) => {
   res.status(404).render("404", 
-    { appName: "Ghibliothèque" });     // Middleware de gestion des 404
+    { appName: "Ghibliothèque" });
 });
-
 
 // démarrer un serveur Web
 app.listen(PORT, () => {
