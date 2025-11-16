@@ -1,117 +1,246 @@
-# 🛠️ Middlewares pour notre Ghibliothèque 🏯
+# 🎬 Ghibliothèque 🏯
 
-Après avoir créé notre magnifique site de présentation des films Ghibli, il est temps d'améliorer notre application avec des middlewares Express. Les middlewares sont essentiels dans une application Express - ils permettent de traiter les requêtes, d'ajouter des fonctionnalités et de gérer les erreurs de manière élégante.
+Le studio Ghibli a produit des films d'animation extraordinaires, mais nous n'avons pas encore de site pour les mettre en valeur !
 
-## 🧩 Qu'est-ce qu'un middleware ?
+Créons ensemble un site de présentation élégant pour ces merveilleux films d'animation japonais. ✨.
 
-Les middlewares sont le cœur d'Express ! Ils servent à tout : gérer des routes, des assets, des erreurs, de la journalisation, et ajouter des fonctionnalités aux objets `req` et `res`. En fait, Express n'est presque qu'un processeur de middlewares.
+## 🚀 Étape 1 : Mise en place serveur Express
 
-## 🤔 DRTFMY (Don't Read The Funky Manual Yet)
+### Instructions détaillées
 
-![wait what?](https://media.giphy.com/media/g0Qm6fYFmsVwMeKKbl/giphy.gif)
+1. Initialisez NPM dans le projet (`npm init -y`)
+2. Autoriser la syntaxe ESM (`"type": "module"`)
+3. Installez Express (`npm install express`)
+4. Empêcher le versionnement des `node_modules` (`.gitignore`)
+5. Créez un fichier `index.js` à la racine du projet 
+6. Dans ce fichier, importez Express et configurez un serveur de base
+7. Déclarer une route `/` qui renvoie un message de test (par exemple `res.send("Home")`)
+8. Démarrez le serveur (port 3000 par exemple) avec un message de confirmation
+9. Lancer ce serveur, en mode `watch` et tester son bon fonctionnement à l'aide d'un navigateur
+10. (Optionel) Ajouter un scripts NPM `dev` qui stock la commande de lancement
+11. (Optionel) Installer et configurer ESLint
 
-Vous êtes d'excellents développeurs, et vous avez certainement déjà le réflexe de consulter la documentation quand vous rencontrez un problème. Mais pour cet atelier, nous vous demandons de faire une petite exception 😊
-
-Pourquoi ? Parce que la documentation d'Express, bien que très complète, utilise justement la journalisation et la gestion des 404 comme exemples principaux pour illustrer les middlewares ! Si vous la consultez tout de suite, vous trouverez directement la solution à notre challenge.
-
-Essayez d'abord par vous-même, puis consultez la documentation si nécessaire.
-
-## 📋 Ce que nous allons faire
-
-Vous allez reprendre votre projet Ghibliothèque et y ajouter deux fonctionnalités essentielles via des middlewares :
-
-### 1️⃣ Gestion des 404 personnalisée pour notre univers Ghibli
-
-En utilisant le concept de middleware, créez une gestion des erreurs 404 qui s'affiche lorsqu'aucune route n'a été trouvée pour le chemin demandé par l'utilisateur.
-
-**Rappel important** : L'ordre des middlewares est crucial !
-
-- N'oubliez pas que la vue `404.ejs` existe déjà dans votre répertoire `views`
-  
-<details>
-<summary>💡 Indice pour la gestion des 404</summary>
-
-Un middleware pour gérer les 404 doit être placé **après** toutes vos routes définies. Pourquoi ? Parce que si Express arrive à ce middleware, cela signifie qu'aucune route précédente n'a géré la requête.
-
-La structure de base d'un middleware ressemble à ceci :
-```javascript
-app.use((req, res, next) => {
-  // Votre code ici
-});
-```
-
-Pour une page 404, vous n'avez pas besoin d'appeler `next()` car c'est la fin du traitement. À la place, vous devez :
-1. Définir le statut de la réponse à 404
-2. Rendre votre template 404.ejs avec un message approprié
-
-N'oubliez pas de passer les données nécessaires à votre template, comme vous l'avez fait pour les autres pages.
-</details>
-
-### 2️⃣ Journalisation des visites sur notre Ghibliothèque
-
-Créez un middleware qui enregistre des informations dans la console à chaque requête sur notre site Ghibli. Ce middleware doit journaliser :
-- La date précise de la requête
-- L'adresse IP du visiteur
-- Le chemin accédé (quelle page de notre Ghibliothèque a été visitée)
-
-Pour trouver ces informations, vous pouvez explorer l'objet `req` (Request) d'Express. N'hésitez pas à utiliser `console.log(req)` pour examiner sa structure et découvrir où se trouvent ces informations.
 
 <details>
-<summary>💡 Indice pour la journalisation</summary>
+<summary>💡 Indice</summary>
 
-Un middleware de journalisation doit être placé **avant** vos routes pour capturer toutes les requêtes.
+La documentation d'Express fournie le code de base d'une application Express si besoin.
 
-La structure de base sera :
-```javascript
-app.use((req, res, next) => {
-  // Code pour journaliser les informations
-  console.log(/* vos informations formatées */);
-  
-  // Important : n'oubliez pas d'appeler next() pour passer au middleware suivant !
-  next();
-});
-```
-
-Pour trouver les informations nécessaires :
-- La date peut être obtenue avec `new Date()`
-- L'IP du client se trouve quelque part dans l'objet `req` (indice : cherchez dans les propriétés liées à la connexion)
-- Le chemin de la requête est une propriété directe de l'objet `req`
-
-Si vous avez du mal à trouver ces propriétés, essayez d'examiner l'objet `req` avec un `console.log()` limité à certaines propriétés clés plutôt que l'objet entier qui est très volumineux.
+Penser à commit régulièrement entre les étapes.
 </details>
 
-## ⭐ Bonus : Formatage élégant des logs
 
-Formatez vos messages de journalisation pour qu'ils suivent ce format précis :
-`[date-iso ip] path`
 
-Par exemple : `[2025-03-06T14:30:45.123Z 192.168.1.1] /movies/2baf70d1-42bb-4437-b551-e5fed5a87abe`
+## 📁 Étape 2 : Mise en place d'un dossier statique
 
-Ce format permettra de facilement filtrer et analyser les logs de votre Ghibliothèque si vous souhaitez un jour implémenter des statistiques de visite.
+### Instructions détaillées
+
+1. Créez un dossier `public` à la racine de votre projet
+2. À l'intérieur, créez deux sous-dossiers : `css` et `img`
+3. Placez les fichiers CSS fournis dans le dossier `assets/css`
+4. Placez les images fournies dans le dossier `assets/img`
+5. Dans votre fichier `index.js`, configurez Express pour qu'il serve les fichiers statiques placés dans ce dossier `public`
+6. Testez que vos fichiers statiques sont accessibles, par exemple en visitant `http://localhost:3000/css/style.css` dans votre navigateur
 
 <details>
-<summary>💡 Indice pour le formatage des logs</summary>
+<summary>💡 Indice</summary>
 
-Pour obtenir une date au format ISO, vous pouvez utiliser la méthode `toISOString()` sur un objet Date :
-```javascript
-const dateISO = new Date().toISOString();
-```
+Express possède une méthode intégrée pour servir des fichiers statiques.
+Vous devez utiliser `app.use()` avec la fonction middleware appropriée.
+Cette fonction prend en paramètre le chemin relatif vers le dossier contenant vos fichiers statiques (`public`).
 
-Pour construire votre message formaté, vous pouvez utiliser la concaténation de chaînes ou les template literals (avec backticks) :
-```javascript
-const logMessage = `[${dateISO} ${ip}] ${path}`;
-```
+Cette configuration doit se trouver **avant** la configuration des routes.
 
-N'oubliez pas que les espaces et la ponctuation dans votre format sont importants pour la lisibilité !
+Cherchez dans la documentation Express comment configurer les "static files".
 </details>
 
-## 🔍 Conseils pour réussir
+## 🖌️ Étape 3 : Mise en place de EJS et du dossier views
 
-- Rappelez-vous que les middlewares sont exécutés dans l'ordre où ils sont définis
-- Pour la journalisation, placez votre middleware au début de la chaîne pour capturer toutes les requêtes
-- Pour la gestion des 404, placez votre middleware après toutes vos routes définies
-- Utilisez `next()` pour passer au middleware suivant quand c'est nécessaire
-- Pensez à l'expérience utilisateur : une belle page 404 thématique Ghibli sera bien plus appréciée qu'un simple message d'erreur
+### Instructions détaillées
 
-Bonne chance dans l'amélioration de votre Ghibliothèque avec ces middlewares essentiels ! 🌟
+1. Installez EJS avec `npm install ejs`
+2. Créez un dossier `views` à la racine de votre projet
+3. Placez-y les fichiers HTML fournis, à renommer avec l'extension `.ejs`
+4. Dans votre fichier `index.js`, configurez Express pour qu'il utilise EJS comme moteur de template
+5. Indiquez à Express où trouver les fichiers de vue (dans le dossier `views`)
+6. Modifier la route principale (`/`) afin qu'elle renvoie la vue EJS correspondante.
+
+<details>
+<summary>💡 Indice</summary>
+
+Pour configurer EJS, vous devez utiliser deux méthodes `app.set()` :
+- une pour définir le moteur de template à utiliser (`ejs`)
+- une autre pour définir la localisation du dossier des vues 
+
+Cette configuration doit se trouver **avant** la configuration des routes.
+
+Les noms des propriétés à configurer sont documentés dans Express.
+</details>
+
+
+## 📊 Étape 4 : Intégration des données
+
+### Instructions détaillées
+
+1. Examinez le fichier `data/movies.js` fourni pour comprendre sa structure et les données à manipuler
+2. Importez ce fichier dans votre `index.js`
+3. Vérifiez que les données sont correctement importées en les affichant dans la console
+
+<details>
+<summary>💡 Indice</summary>
+
+Pour importer un module local contenant un `export default`, on peut utiliser la syntaxe : 
+- `import nomDeVariableAChoisir from "./chemin_relatif_du_fichier.js"` sans oublier l'extension
+
+</details>
+
+## 🏠 Étape 5 : Amélioration de la page d'accueil
+
+### Instructions détaillées
+
+1. Examinez le fichier `home.ejs` fourni pour comprendre sa structure
+2. Identifiez les données dynamiques dont cette vue aura besoin.
+3. Dans le callback de la route `/`, créer une variable contenant 3 films du studio (ceux de votre choix... ou les 3 premiers de la liste... ou les 3 plus récents par exemple...)
+4. Fournir cette variable à la vue lors du `res.render()`
+5. Afficher les données dans la vue aux endroits appropriés
+6. Testez la route en visitant la page d'accueil dans votre navigateur et vérifier que tous les éléments s'affichent correctement
+
+<details>
+<summary>💡 Indice</summary>
+
+Dans le callback de cette route, utilisez `res.render()` avec le nom de votre template et un objet contenant les données à passer au template.
+
+Pour récupérer seulement 3 films depuis la liste complète des films, on peut utiliser la fonction [`.slice()`](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/slice)
+
+Pour trier les films par date de sortie, on peut utiliser la fonction [`toSorted`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted)
+
+Dans votre template EJS, vous pouvez accéder aux variables passées avec la syntaxe `<%= nomVariable %>`.
+
+Dans votre template EJS, vous pouvez utiliser un boucle à l'aide de la syntaxe `<% array.forEach(element => %>` ... `<% }) %>`
+
+</details>
+
+## 🎞️ Étape 6 : Création de la page liste des films
+
+### Instructions détaillées
+
+1. Examinez le fichier `movies.ejs` fourni pour comprendre sa structure
+2. Identifiez les données dont cette vue aura besoin (ie, la liste complète des films)
+3. Dans `index.js`, créez une route pour la page de liste des films (`/movies`)
+4. Cette route doit rendre le template `movies.ejs` avec les données des films
+5. Modifier la vue pour afficher les données aux emplacements appropriés
+6. Testez la route en visitant la page dans votre navigateur et vérifier que tous les films s'affichent
+
+
+<details>
+<summary>💡 Indice</summary>
+
+Pour parcourir un tableau dans EJS, utilisez la syntaxe :
+```
+<% movies.forEach(movie => { %>
+  <!-- HTML pour chaque film -->
+<% }); %>
+```
+
+</details>
+
+## 🔍 Étape 7 : Création de la route paramétrée
+
+### Instructions détaillées :
+1. Examinez le fichier `movie.ejs` fourni pour comprendre sa structure
+2. Identifiez les données spécifiques dont cette vue aura besoin
+3. Dans `index.js`, créez une route paramétrée pour les détails d'un film (`/movies/:id`)
+4. Dans cette route, récupérez l'ID du film depuis les paramètres de la requête
+5. Utilisez cet ID pour trouver le film correspondant dans votre tableau de données
+6. Passez les données de ce film spécifique à la vue et les afficher
+7. Testez la route avec différents IDs de films
+
+<details>
+<summary>💡 Indice</summary>
+
+Pour créer une route paramétrée, utilisez `app.get('/movies/:id', callback)`.
+
+Dans le callback, récupérez l'ID avec `req.params.id`. ⚠️ On pense à transformer cette valeur en `number` !
+
+Pour trouver un film spécifique dans le tableau, vous pouvez utiliser la méthode `find()` :
+
+```js
+const film = tableauDeFilms.find(f => f.id === idRecherché);
+```
+</details>
+
+## ⚙️ Étape 8 : Gestion des erreurs pour la route paramétrée
+
+### Instructions détaillées
+
+1. Améliorez la route `/movies/:id` pour gérer le cas où l'ID ne correspond à aucun film
+2. Examinez le fichier `404.ejs` fourni
+3. Si le film n'est pas trouvé, renvoyez une réponse avec le statut 404
+4. Rendez le template d'erreur 404 avec un message approprié
+5. Testez cette fonctionnalité en visitant une URL avec un ID de film invalide
+6. Assurez-vous que l'utilisateur comprend pourquoi la page n'a pas été trouvée
+
+<details>
+<summary>💡 Indice</summary>
+
+Dans votre route paramétrée, ajoutez une condition :
+
+```js
+if (LE_FILM_EST_BIEN_TROUVÉ) {
+  // Faire le rendu de la vue du film
+} else {
+  // Définir le statut 404 et faire le rendu de la vue 404
+}
+```
+
+Pour définir le statut de la réponse, utilisez `res.status(404)` avant `res.render()`.
+
+</details>
+
+## 🧩 Factorisation avec des partials
+
+### Instructions détaillées
+1. Identifiez les éléments communs à toutes vos pages (header, navigation, footer)
+2. Créez un dossier `partials` dans votre dossier `views`
+3. Créez des fichiers séparés pour chaque élément commun (`header.ejs`, `footer.ejs`, ...)
+4. Déplacez le code HTML correspondant dans ces fichiers
+5. Utilisez la directive `include` d'EJS pour intégrer ces partials dans vos templates
+6. Assurez-vous que les données nécessaires (comme le titre) sont correctement passées aux partials
+7. Testez que toutes vos pages fonctionnent toujours correctement
+
+<details>
+<summary>💡 Indice</summary>
+
+La syntaxe pour inclure un partial dans EJS est :
+```
+<%- include('chemin/vers/partial', { données }) %>
+```
+
+Le chemin est relatif au fichier qui fait l'inclusion.
+
+Vous pouvez passer des données au partial en les incluant dans un objet en second paramètre.
+
+</details>
+
+
+## 🧩 Bonus - Compléments
+
+Si vous en êtes là... **félicitations** ! Très bon travail 👏
+
+Les bonus suivants ne sont pas guidés, certains peuvent donc demander plus de créativité et/ou de réflexions !
+
+Pensez à commit avant de vous lancer éperduement dans leur réalisation !
+
+### Instructions détaillées
+
+1. Dans la barre de navigation, à côté du lien de navigation "Films", afficher entre parenthèse le nombre total de films dans la bibliothèque (par exemple `Films (22)`).
+2. Afficher la durée des films avec le format `H:mm` plutôt que le nombre total de minute.
+3. Sur la page de détail d'un film, si le film proposé date d'après 2010, rajouter un symbole "🆕" à côté de la date (oui on sait, ça commence à dater, mais c'est pour l'exemple).
+4. Sur la page d'accueil et celle de la liste des films, n'afficher que les 60 premiers caractères de la description.
+5. La structure d'un `<article>` est la même sur la page d'accueil que sur la page contenant la liste complète des films. Ne serait-il pas possible de factoriser ? 
+
+---
+
+Bonne chance dans votre voyage au pays des films Ghibli ! 🐉✨
+
 

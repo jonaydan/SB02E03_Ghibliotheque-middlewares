@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ÉTAPE 1 : Afficher le nom de l'application dans le titre de la page (onglet du navigateur) -->
+  <title><%= appName %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <!-- ÉTAPE 2 : Créer la navigation avec 2 liens -->
+    <nav>
+      <!-- Lien vers la page d'accueil -->
+      <a href="/">Accueil</a>
+      <!-- Lien vers la liste des films avec compteur dynamique -->
+      <!-- Si movieList existe, affiche movieList.length, sinon affiche movies.length -->
+      <a href="/movies">Films (<%= movieList ? movieList.length : movies.length %>)</a>
+    </nav>
+    
+    <!-- ÉTAPE 3 : Afficher le nom de l'application en titre principal -->
+    <h1><%= appName %></h1>
+  </header>

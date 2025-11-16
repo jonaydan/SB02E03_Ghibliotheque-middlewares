@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<% include('partials/header.ejs') %>
+  
+       <main>
+    <h2>Films à l'affiche</h2>
+      <ul>
+        <% movieList.forEach(movie => { %>
+          <li>
+            <a href="/movies/<%= movie.id %>"><%= movie.title %></a>
+          </li>
+        <% }); %>
+      </ul>
+      </main>
+
+  <% include('partials/footer') %>
